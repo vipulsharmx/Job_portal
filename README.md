@@ -44,7 +44,8 @@ npm run build      # type-check + production build into dist/
 
 1. Push this repository to GitHub (`vipulsharmx/Job_portal`).
 2. In Vercel choose **Add New > Project** and import the repo. Vite is detected automatically; `vercel.json` already routes
-   `/api/*` to the Express function (`api/index.ts`) and everything else to the single-page app.
+   `/api/*` to the Express function (`api/index.js`, a pre-bundled file) and everything else to the single-page app.
+   If you change anything in `server/`, run `npm run build:api` and commit the updated `api/index.js`.
 3. Add the environment variable `JWT_SECRET` (any long random string) and deploy.
 4. *Optional, makes data permanent:* add the **Upstash Redis** integration from the Vercel Marketplace (it fills
    `KV_REST_API_URL` and `KV_REST_API_TOKEN`) and redeploy. Without it data lives in memory, so accounts created on the live
@@ -53,8 +54,8 @@ npm run build      # type-check + production build into dist/
 ## Project structure
 
 ```
-api/index.ts        Vercel entry (exports the Express app)
-server/             Express app, routes, validation, data store, seed data
+api/index.js        GENERATED single-file bundle of the Express API for Vercel (npm run build:api)
+server/             Express app (TypeScript source), routes, validation, data store, seed data
 src/                React app: pages, components, context, lib, design tokens (index.css)
 tests/api.test.ts   Automated API tests (node:test)
 vercel.json         Rewrites for /api and the SPA

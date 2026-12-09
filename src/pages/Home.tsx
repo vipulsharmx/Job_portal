@@ -21,9 +21,9 @@ function Hero() {
   const lines = ['Find work worth', 'showing up for.'];
 
   return (
-    <section className="wrap pb-6 pt-6 md:pt-10" aria-labelledby="hero-title">
-      <div className="grid items-center gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-6">
-        <div>
+    <section className="wrap pb-0 pt-6 md:pt-10" aria-labelledby="hero-title">
+      <div className="grid items-end gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-6">
+        <div className="pb-2 lg:pb-24">
           <h1 id="hero-title" className="text-[clamp(2.5rem,6.4vw,6.2rem)] font-bold leading-[0.95] tracking-[-0.05em]">
             {lines.map((l, i) => (
               <span key={l} className="block overflow-hidden pb-[0.08em]">
@@ -102,7 +102,7 @@ function StatsBand({ meta }: { meta: Meta | null }) {
     { n: s?.applications ?? 0, l: 'applications sent' },
   ];
   return (
-    <section className="mt-24 bg-field py-20 text-field-ink md:mt-36 md:py-28" aria-labelledby="stats-title">
+    <section className="bg-field py-20 text-field-ink md:py-28" aria-labelledby="stats-title">
       <div className="wrap grid gap-12 lg:grid-cols-[0.9fr_1.4fr] lg:items-center">
         <Reveal>
           <h2 id="stats-title" className="text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold tracking-[-0.045em]">Live on Rozgar right now.</h2>

@@ -7,10 +7,11 @@
     "dev": "concurrently -k -n api,web -c cyan,magenta \"tsx watch server/dev.ts\" \"vite\"",
     "dev:api": "tsx watch server/dev.ts",
     "dev:web": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && node scripts/build-api.mjs && vite build",
     "preview": "vite preview",
     "start": "tsx server/dev.ts",
-    "test": "tsx --test tests/api.test.ts"
+    "test": "tsx --test tests/api.test.ts",
+    "build:api": "node scripts/build-api.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",
@@ -36,9 +37,13 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "concurrently": "^10.1.0",
+    "esbuild": "^0.28.2",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.4.2"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
